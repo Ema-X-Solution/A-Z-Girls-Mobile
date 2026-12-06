@@ -45,8 +45,15 @@
       ]
     ],
     "extra": {
-      "router": {},
-      "eas": {}
-    }
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "f1bc6a01-4589-4e63-9d0c-bd419f2cee77"
+      }
+    },
+    "owner": "amr_abdo"
   }
 }

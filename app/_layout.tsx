@@ -1,9 +1,11 @@
 import { Cairo_400Regular, Cairo_600SemiBold, Cairo_700Bold, useFonts } from "@expo-google-fonts/cairo";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { useState } from "react";
 import { View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { IntroSplash } from "../components/IntroSplash";
 import { CartProvider } from "../lib/cart";
 import { LangProvider, useLang } from "../lib/lang";
 import { ThemeProvider, useTheme } from "../lib/theme";
@@ -11,6 +13,7 @@ import { ThemeProvider, useTheme } from "../lib/theme";
 function Shell() {
   const { colors, theme } = useTheme();
   const { row } = useLang();
+  const [intro, setIntro] = useState(true);
   return (
     <View style={{ flex: 1, backgroundColor: colors.ink }}>
       <StatusBar style={theme === "dark" ? "light" : "dark"} />
@@ -28,6 +31,7 @@ function Shell() {
         <Stack.Screen name="page/[slug]" />
         <Stack.Screen name="contact" />
       </Stack>
+      {intro ? <IntroSplash onDone={() => setIntro(false)} /> : null}
     </View>
   );
 }
