@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "A&Z Girls Fashion",
+    "slug": "az-girls-fashion",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/brand/icon-512.png",
+    "scheme": "azgirls",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/brand/logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0b0b0d"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.emaxsolution.azgirls"
+    },
+    "android": {
+      "package": "com.emaxsolution.azgirls",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/brand/logo.png",
+        "backgroundColor": "#0b0b0d"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/brand/logo.png",
+          "backgroundColor": "#0b0b0d",
+          "imageWidth": 180
+        }
+      ]
+    ],
+    "extra": {
+      "router": {},
+      "eas": {}
+    }
+  }
+}
