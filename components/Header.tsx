@@ -39,7 +39,7 @@ export function BrandHeader() {
 
 export function BackBar({ title }: { title?: string }) {
   const { colors } = useTheme();
-  const { t, rtl, row, text } = useLang();
+  const { t, rtl, row } = useLang();
   const router = useRouter();
   return (
     <View style={{ flexDirection: row, alignItems: "center", gap: 10, paddingHorizontal: 12, paddingVertical: 8 }}>
@@ -51,7 +51,7 @@ export function BackBar({ title }: { title?: string }) {
         <Ionicons name={rtl ? "chevron-forward" : "chevron-back"} size={18} color={colors.cream} />
       </Pressable>
       {title ? (
-        <Text numberOfLines={1} style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 15, flex: 1, textAlign: text }}>
+        <Text numberOfLines={1} style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 15, flex: 1 }}>
           {title}
         </Text>
       ) : null}

@@ -21,7 +21,7 @@ function waNumber(phone: string) {
 
 export default function ContactScreen() {
   const { colors } = useTheme();
-  const { t, lang, row, text } = useLang();
+  const { t, lang, row } = useLang();
   const router = useRouter();
   const [store, setStore] = useState<StoreInfo | null>(null);
   const copy = contactCopy[lang];
@@ -109,7 +109,7 @@ function Row({
   primary?: boolean;
 }) {
   const { colors } = useTheme();
-  const { row, text } = useLang();
+  const { row } = useLang();
   return (
     <Pressable
       onPress={onPress}
@@ -138,8 +138,8 @@ function Row({
         <Ionicons name={icon} size={20} color={primary ? colors.ink : colors.gold} />
       </View>
       <View style={{ flex: 1 }}>
-        <Text style={{ color: primary ? "rgba(11,11,13,0.7)" : colors.muted, fontSize: 11, textAlign: text }}>{label}</Text>
-        <Text style={{ color: primary ? colors.ink : colors.cream, fontSize: 15, fontFamily: "Cairo_700Bold", textAlign: text }}>{value}</Text>
+        <Text style={{ color: primary ? "rgba(11,11,13,0.7)" : colors.muted, fontSize: 11 }}>{label}</Text>
+        <Text style={{ color: primary ? colors.ink : colors.cream, fontSize: 15, fontFamily: "Cairo_700Bold" }}>{value}</Text>
       </View>
       <Ionicons name="chevron-back" size={16} color={primary ? colors.ink : colors.muted} />
     </Pressable>

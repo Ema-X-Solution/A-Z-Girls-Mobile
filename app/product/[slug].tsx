@@ -13,7 +13,7 @@ import { useTheme } from "../../lib/theme";
 
 export default function ProductScreen() {
   const { colors } = useTheme();
-  const { t, row, text } = useLang();
+  const { t, row } = useLang();
   const router = useRouter();
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const { add } = useCart();
@@ -106,7 +106,7 @@ export default function ProductScreen() {
               </ScrollView>
             ) : null}
 
-            <Text style={{ color: colors.cream, fontSize: 20, fontFamily: "Cairo_700Bold", marginTop: 14, textAlign: text }}>{product.title}</Text>
+            <Text style={{ color: colors.cream, fontSize: 20, fontFamily: "Cairo_700Bold", marginTop: 14 }}>{product.title}</Text>
             <View style={{ flexDirection: row, alignItems: "baseline", gap: 10, marginTop: 4, flexWrap: "wrap" }}>
               <Text style={{ color: colors.gold, fontSize: 18, fontFamily: "Cairo_700Bold" }}>{money(product.price)}</Text>
               {offer ? (
@@ -200,9 +200,9 @@ export default function ProductScreen() {
 
             {product.description ? (
               <View style={{ marginTop: 18, borderTopColor: colors.line, borderTopWidth: StyleSheet.hairlineWidth * 2, paddingTop: 14, gap: 6 }}>
-                <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 13, textAlign: text }}>{t("product.details")}</Text>
+                <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 13 }}>{t("product.details")}</Text>
                 <GoldRule width={40} />
-                <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 22, textAlign: text }}>{product.description}</Text>
+                <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 22 }}>{product.description}</Text>
               </View>
             ) : null}
 

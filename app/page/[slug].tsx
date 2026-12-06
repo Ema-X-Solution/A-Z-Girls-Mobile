@@ -12,7 +12,7 @@ import { useTheme } from "../../lib/theme";
 // page is missing the app falls back to the copy bundled with the store.
 export default function StorePageScreen() {
   const { colors } = useTheme();
-  const { t, lang, text } = useLang();
+  const { t, lang } = useLang();
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const [page, setPage] = useState<StorePageData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -44,7 +44,7 @@ export default function StorePageScreen() {
       <View style={{ paddingHorizontal: 16, paddingBottom: 24, gap: 14 }}>
         {loading ? <Spinner /> : null}
         <View style={{ gap: 6 }}>
-          <Text style={{ color: colors.cream, fontSize: 22, fontFamily: "Cairo_700Bold", textAlign: text }}>{title}</Text>
+          <Text style={{ color: colors.cream, fontSize: 22, fontFamily: "Cairo_700Bold" }}>{title}</Text>
           {intro ? <Body size={13}>{intro}</Body> : null}
           <GoldRule width={72} />
           {!page && fallback ? <Label>{fallback.updated}</Label> : null}
@@ -53,10 +53,10 @@ export default function StorePageScreen() {
         {blocks.map((block, index) => (
           <Panel key={`${block.heading}-${index}`} style={{ gap: 8 }}>
             {block.heading ? (
-              <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 13, textAlign: text }}>{block.heading}</Text>
+              <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 13 }}>{block.heading}</Text>
             ) : null}
             {block.body.map((line, position) => (
-              <Text key={`${index}-${position}`} style={{ color: colors.muted, fontSize: 12, lineHeight: 22, textAlign: text }}>
+              <Text key={`${index}-${position}`} style={{ color: colors.muted, fontSize: 12, lineHeight: 22 }}>
                 {line}
               </Text>
             ))}

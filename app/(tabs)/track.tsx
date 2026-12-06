@@ -12,7 +12,7 @@ const steps: TrackedOrder["status"][] = ["NEW", "PREPARING", "SHIPPED", "DELIVER
 
 export default function TrackScreen() {
   const { colors } = useTheme();
-  const { t, row, text } = useLang();
+  const { t, row } = useLang();
   const params = useLocalSearchParams<{ number?: string }>();
   const [number, setNumber] = useState(params.number ?? "");
   const [phone, setPhone] = useState("");
@@ -95,7 +95,7 @@ export default function TrackScreen() {
           <View style={{ borderTopColor: colors.line, borderTopWidth: StyleSheet.hairlineWidth * 2, paddingTop: 10, gap: 6 }}>
             {order.items.map((item, index) => (
               <View key={index} style={{ flexDirection: row, justifyContent: "space-between", gap: 10 }}>
-                <Text style={{ color: colors.cream, fontSize: 12, flex: 1, textAlign: text }}>
+                <Text style={{ color: colors.cream, fontSize: 12, flex: 1 }}>
                   {item.name}{" "}
                   <Text style={{ color: colors.muted, fontSize: 11 }}>
                     {[item.size, item.color].filter(Boolean).join(" · ")} ×{item.quantity}

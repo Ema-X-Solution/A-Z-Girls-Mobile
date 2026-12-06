@@ -13,7 +13,7 @@ import { useTheme } from "../../lib/theme";
 
 export default function MoreScreen() {
   const { colors, theme, toggle } = useTheme();
-  const { t, lang, setLang, row, text } = useLang();
+  const { t, lang, setLang, row } = useLang();
   const router = useRouter();
   const [store, setStore] = useState<StoreInfo | null>(null);
 
@@ -29,7 +29,7 @@ export default function MoreScreen() {
       <Title>{t("more.title")}</Title>
 
       <Panel style={{ marginTop: 14, gap: 4 }}>
-        <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 13, textAlign: text }}>{t("more.appearance")}</Text>
+        <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 13 }}>{t("more.appearance")}</Text>
         <GoldRule width={40} />
         <View style={{ flexDirection: row, alignItems: "center", justifyContent: "space-between", paddingVertical: 10 }}>
           <View style={{ flexDirection: row, alignItems: "center", gap: 8 }}>
@@ -73,14 +73,14 @@ export default function MoreScreen() {
       </Panel>
 
       <Panel style={{ marginTop: 12, gap: 2 }}>
-        <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 13, textAlign: text }}>{t("more.support")}</Text>
+        <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 13 }}>{t("more.support")}</Text>
         <GoldRule width={40} />
         <Row label={t("nav.contact")} onPress={() => router.push("/contact")} icon="chatbubble-ellipses-outline" />
         <Row label={t("nav.track")} onPress={() => router.push("/track")} icon="cube-outline" />
       </Panel>
 
       <Panel style={{ marginTop: 12, gap: 2 }}>
-        <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 13, textAlign: text }}>{t("more.links")}</Text>
+        <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 13 }}>{t("more.links")}</Text>
         <GoldRule width={40} />
         {legalLinks
           .filter((link) => link.slug !== "contact")
@@ -96,7 +96,7 @@ export default function MoreScreen() {
 
       {social.length > 0 ? (
         <Panel style={{ marginTop: 12, gap: 10 }}>
-          <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 13, textAlign: text }}>{t("more.follow")}</Text>
+          <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 13 }}>{t("more.follow")}</Text>
           <View style={{ flexDirection: row, flexWrap: "wrap", gap: 8 }}>
             {social.map((link) => (
               <Pressable
@@ -113,7 +113,7 @@ export default function MoreScreen() {
       ) : null}
 
       <Panel style={{ marginTop: 12, gap: 8 }}>
-        <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 13, textAlign: text }}>{t("more.about")}</Text>
+        <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 13 }}>{t("more.about")}</Text>
         <GoldRule width={40} />
         <Body size={12}>{t("more.aboutBody")}</Body>
         <Label>

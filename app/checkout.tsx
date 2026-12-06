@@ -11,7 +11,7 @@ import { useTheme } from "../lib/theme";
 
 export default function CheckoutScreen() {
   const { colors } = useTheme();
-  const { t, row, text } = useLang();
+  const { t, row } = useLang();
   const router = useRouter();
   const { items, subtotal, clear, ready } = useCart();
 
@@ -104,7 +104,7 @@ export default function CheckoutScreen() {
             </Panel>
 
             <Panel style={{ gap: 10 }}>
-              <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 14, textAlign: text }}>{t("checkout.payment")}</Text>
+              <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 14 }}>{t("checkout.payment")}</Text>
               <View
                 style={{
                   flexDirection: row,
@@ -129,10 +129,10 @@ export default function CheckoutScreen() {
             </Panel>
 
             <Panel style={{ gap: 10 }}>
-              <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 14, textAlign: text }}>{t("cart.summary")}</Text>
+              <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 14 }}>{t("cart.summary")}</Text>
               {items.map((item) => (
                 <View key={item.variantId} style={{ flexDirection: row, justifyContent: "space-between", gap: 10 }}>
-                  <Text style={{ color: colors.cream, fontSize: 12, flex: 1, textAlign: text }}>
+                  <Text style={{ color: colors.cream, fontSize: 12, flex: 1 }}>
                     {item.title} <Text style={{ color: colors.muted }}>×{item.quantity}</Text>
                   </Text>
                   <Text style={{ color: colors.muted, fontSize: 12 }}>{money(item.price * item.quantity)}</Text>

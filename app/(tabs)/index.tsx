@@ -11,7 +11,7 @@ import { useTheme } from "../../lib/theme";
 
 export default function HomeScreen() {
   const { colors } = useTheme();
-  const { t, row, text } = useLang();
+  const { t, row } = useLang();
   const router = useRouter();
   const [newest, setNewest] = useState<Card[]>([]);
   const [picks, setPicks] = useState<Card[]>([]);
@@ -41,10 +41,10 @@ export default function HomeScreen() {
       <View style={{ borderRadius: 26, borderColor: colors.line, borderWidth: StyleSheet.hairlineWidth * 2, backgroundColor: colors.surface, padding: 20, overflow: "hidden" }}>
         <View style={{ position: "absolute", width: 180, height: 180, borderRadius: 999, backgroundColor: colors.gold, opacity: 0.08, top: -60, end: -40 }} />
         <Text style={{ color: colors.gold, fontSize: 10, letterSpacing: 3, fontFamily: "Cairo_600SemiBold" }}>{t("home.eyebrow")}</Text>
-        <Text style={{ color: colors.cream, fontSize: 26, lineHeight: 38, fontFamily: "Cairo_700Bold", marginTop: 10, textAlign: text }}>
+        <Text style={{ color: colors.cream, fontSize: 26, lineHeight: 38, fontFamily: "Cairo_700Bold", marginTop: 10 }}>
           {t("home.title")} <Text style={{ color: colors.gold }}>{t("home.titleAccent")}</Text>
         </Text>
-        <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 22, marginTop: 10, fontFamily: "Cairo_400Regular", textAlign: text }}>
+        <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 22, marginTop: 10, fontFamily: "Cairo_400Regular" }}>
           {t("home.lead")}
         </Text>
         <View style={{ flexDirection: row, gap: 10, marginTop: 16 }}>

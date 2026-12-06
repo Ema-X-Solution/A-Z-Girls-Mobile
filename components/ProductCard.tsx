@@ -12,7 +12,7 @@ import { ProductMedia } from "./ProductMedia";
 // cart without opening its page: a product with sizes or colours opens a small
 // picker first, a product without them goes straight in — same as the website.
 export function ProductCard({ product }: { product: Card }) {
-  const { t, row, text } = useLang();
+  const { t, row } = useLang();
   const { colors } = useTheme();
   const { add } = useCart();
   const [open, setOpen] = useState(false);
@@ -67,10 +67,10 @@ export function ProductCard({ product }: { product: Card }) {
             ) : null}
           </View>
           <View style={{ padding: 10, gap: 3 }}>
-            <Text numberOfLines={2} style={{ color: colors.cream, fontSize: 13, fontFamily: "Cairo_600SemiBold", textAlign: text }}>
+            <Text numberOfLines={2} style={{ color: colors.cream, fontSize: 13, fontFamily: "Cairo_600SemiBold" }}>
               {product.title}
             </Text>
-            <Text numberOfLines={1} style={{ color: colors.muted, fontSize: 10, textAlign: text }}>
+            <Text numberOfLines={1} style={{ color: colors.muted, fontSize: 10 }}>
               {product.category.name}
             </Text>
             <View style={{ marginTop: 4 }}>
@@ -118,12 +118,12 @@ export function ProductCard({ product }: { product: Card }) {
             onPress={(event) => event.stopPropagation()}
             style={{ backgroundColor: colors.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 18, gap: 12, borderColor: colors.line, borderWidth: 1 }}
           >
-            <Text numberOfLines={2} style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 15, textAlign: text }}>
+            <Text numberOfLines={2} style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 15 }}>
               {product.title}
             </Text>
             {sizes.length > 1 ? (
               <View style={{ gap: 6 }}>
-                <Text style={{ color: colors.muted, fontSize: 11, textAlign: text }}>{t("product.size")}</Text>
+                <Text style={{ color: colors.muted, fontSize: 11 }}>{t("product.size")}</Text>
                 <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
                   {sizes.map((option) => (
                     <Pressable
@@ -146,7 +146,7 @@ export function ProductCard({ product }: { product: Card }) {
             ) : null}
             {colorsList.length > 1 ? (
               <View style={{ gap: 6 }}>
-                <Text style={{ color: colors.muted, fontSize: 11, textAlign: text }}>{t("product.color")}</Text>
+                <Text style={{ color: colors.muted, fontSize: 11 }}>{t("product.color")}</Text>
                 <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
                   {colorsList.map((option) => (
                     <Pressable

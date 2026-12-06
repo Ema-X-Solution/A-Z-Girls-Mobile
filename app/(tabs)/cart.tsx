@@ -11,7 +11,7 @@ import { useTheme } from "../../lib/theme";
 
 export default function CartScreen() {
   const { colors } = useTheme();
-  const { t, row, text } = useLang();
+  const { t, row } = useLang();
   const router = useRouter();
   const { items, subtotal, setQuantity, remove, ready, count } = useCart();
 
@@ -51,12 +51,12 @@ export default function CartScreen() {
             <View style={{ flex: 1, gap: 4 }}>
               <Link href={{ pathname: "/product/[slug]", params: { slug: item.slug } }} asChild>
                 <Pressable>
-                  <Text numberOfLines={2} style={{ color: colors.cream, fontFamily: "Cairo_600SemiBold", fontSize: 13, textAlign: text }}>
+                  <Text numberOfLines={2} style={{ color: colors.cream, fontFamily: "Cairo_600SemiBold", fontSize: 13 }}>
                     {item.title}
                   </Text>
                 </Pressable>
               </Link>
-              <Text style={{ color: colors.muted, fontSize: 11, textAlign: text }}>{[item.size, item.color].filter(Boolean).join(" · ")}</Text>
+              <Text style={{ color: colors.muted, fontSize: 11 }}>{[item.size, item.color].filter(Boolean).join(" · ")}</Text>
               <View style={{ flexDirection: row, alignItems: "center", justifyContent: "space-between", marginTop: "auto" }}>
                 <View style={{ flexDirection: row, alignItems: "center", gap: 12, borderColor: colors.line, borderWidth: StyleSheet.hairlineWidth * 2, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 }}>
                   <Pressable onPress={() => setQuantity(item.variantId, item.quantity - 1)}>
@@ -79,7 +79,7 @@ export default function CartScreen() {
 
       {items.length > 0 ? (
         <Panel style={{ marginTop: 16, gap: 12 }}>
-          <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 14, textAlign: text }}>{t("cart.summary")}</Text>
+          <Text style={{ color: colors.cream, fontFamily: "Cairo_700Bold", fontSize: 14 }}>{t("cart.summary")}</Text>
           <GoldRule width={48} />
           <View style={{ flexDirection: row, justifyContent: "space-between" }}>
             <Label>{t("cart.subtotal")}</Label>

@@ -32,20 +32,17 @@ export function Panel({ children, style }: { children: ReactNode; style?: object
 
 export function Title({ children, size = 22 }: { children: ReactNode; size?: number }) {
   const { colors } = useTheme();
-  const { text } = useLang();
-  return <Text style={{ color: colors.cream, fontSize: size, fontFamily: "Cairo_700Bold", textAlign: text }}>{children}</Text>;
+  return <Text style={{ color: colors.cream, fontSize: size, fontFamily: "Cairo_700Bold" }}>{children}</Text>;
 }
 
 export function Label({ children }: { children: ReactNode }) {
   const { colors } = useTheme();
-  const { text } = useLang();
-  return <Text style={{ color: colors.muted, fontSize: 12, fontFamily: "Cairo_400Regular", textAlign: text }}>{children}</Text>;
+  return <Text style={{ color: colors.muted, fontSize: 12, fontFamily: "Cairo_400Regular" }}>{children}</Text>;
 }
 
 export function Body({ children, size = 13 }: { children: ReactNode; size?: number }) {
   const { colors } = useTheme();
-  const { text } = useLang();
-  return <Text style={{ color: colors.muted, fontSize: size, lineHeight: size * 1.7, fontFamily: "Cairo_400Regular", textAlign: text }}>{children}</Text>;
+  return <Text style={{ color: colors.muted, fontSize: size, lineHeight: size * 1.7, fontFamily: "Cairo_400Regular" }}>{children}</Text>;
 }
 
 export function GoldRule({ width = 96 }: { width?: number }) {
@@ -144,7 +141,7 @@ export function Field({
   ltr?: boolean;
 }) {
   const { colors } = useTheme();
-  const { text } = useLang();
+  const { inputAlign } = useLang();
   return (
     <View style={{ gap: 6 }}>
       <Label>{label}</Label>
@@ -155,7 +152,7 @@ export function Field({
         placeholderTextColor={colors.muted}
         keyboardType={keyboardType ?? "default"}
         multiline={multiline}
-        textAlign={ltr ? "left" : text}
+        textAlign={ltr ? "left" : inputAlign}
         style={{
           backgroundColor: colors.ink,
           borderColor: colors.line,

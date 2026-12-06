@@ -13,7 +13,7 @@ type Sort = "newest" | "price_asc" | "price_desc";
 
 export default function ShopScreen() {
   const { colors } = useTheme();
-  const { t, row, text } = useLang();
+  const { t, row, inputAlign } = useLang();
   const params = useLocalSearchParams<{ category?: string }>();
 
   const [categories, setCategories] = useState<Category[]>([]);
@@ -83,7 +83,8 @@ export default function ShopScreen() {
             onChangeText={setQuery}
             placeholder={t("shop.searchPlaceholder")}
             placeholderTextColor={colors.muted}
-            style={{ flex: 1, color: colors.cream, fontFamily: "Cairo_400Regular", fontSize: 13, textAlign: text }}
+            textAlign={inputAlign}
+            style={{ flex: 1, color: colors.cream, fontFamily: "Cairo_400Regular", fontSize: 13 }}
           />
           {query ? (
             <Pressable onPress={() => setQuery("")}>
