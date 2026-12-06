@@ -7,8 +7,10 @@ type Ctx = {
   setLang: (lang: Lang) => void;
   t: (key: Key, vars?: Record<string, string | number>) => string;
   rtl: boolean;
-  // Mirrored layout helpers: the app flips rows and text alignment by hand, which
-  // keeps the choice instant instead of forcing a native restart.
+  // Layout direction is set once on the root container, so rows and flex-start
+  // mirror for the whole tree the moment the language changes, with no restart.
+  // These stay as helpers so screens keep one vocabulary for direction.
+  dir: "rtl" | "ltr";
   row: "row" | "row-reverse";
   text: "left" | "right";
   align: "flex-start" | "flex-end";
@@ -43,9 +45,10 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
       setLang,
       t: (key, vars) => t(lang, key, vars),
       rtl,
-      row: rtl ? "row-reverse" : "row",
+      dir: rtl ? "rtl" : "ltr",
+      row: "row",
       text: rtl ? "right" : "left",
-      align: rtl ? "flex-end" : "flex-start",
+      align: "flex-start",
       ready,
     };
   }, [lang, setLang, ready]);

@@ -2,7 +2,11 @@ import { Cairo_400Regular, Cairo_600SemiBold, Cairo_700Bold, useFonts } from "@e
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useState } from "react";
-import { View } from "react-native";
+import { I18nManager, View } from "react-native";
+
+// Native mirroring off: the app sets its own layout direction below.
+I18nManager.allowRTL(false);
+I18nManager.forceRTL(false);
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { IntroSplash } from "../components/IntroSplash";
@@ -12,16 +16,16 @@ import { ThemeProvider, useTheme } from "../lib/theme";
 
 function Shell() {
   const { colors, theme } = useTheme();
-  const { row } = useLang();
+  const { rtl } = useLang();
   const [intro, setIntro] = useState(true);
   return (
-    <View style={{ flex: 1, backgroundColor: colors.ink }}>
+    <View style={{ flex: 1, backgroundColor: colors.ink, direction: rtl ? "rtl" : "ltr" }}>
       <StatusBar style={theme === "dark" ? "light" : "dark"} />
       <Stack
         screenOptions={{
           headerShown: false,
           contentStyle: { backgroundColor: colors.ink },
-          animation: "slide_from_right",
+          animation: rtl ? "slide_from_left" : "slide_from_right",
         }}
       >
         <Stack.Screen name="(tabs)" />

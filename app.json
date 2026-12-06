@@ -42,7 +42,8 @@
           "backgroundColor": "#0b0b0d",
           "imageWidth": 180
         }
-      ]
+      ],
+      "./plugins/no-native-rtl.js"
     ],
     "extra": {
       "router": {
